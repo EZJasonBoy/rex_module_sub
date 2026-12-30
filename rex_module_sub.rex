@@ -1,8 +1,8 @@
 {
   "name": "rex_module_sub",
-  "title": "Rex 模块订阅（EZJasonBoy 同步）",
+  "title": "Rex 模块订阅",
   "description": "虎牙直播 + baranwang 通用弹幕/榜单/音乐模块，每 12 小时同步上游",
-  "icon": "",
+  "icon": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/icon.png",
   "logo": "",
   "widgets": [
     {

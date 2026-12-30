@@ -1,0 +1,34 @@
+{
+  "title": "短剧",
+  "description": "黄果短剧与黑桃短剧的首页、播放源（3 个组件）",
+  "icon": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/icon.png",
+  "widgets": [
+    {
+      "id": "hyj1817.huangguo.home",
+      "title": "黄果短剧",
+      "description": "黄果短剧首页推荐、最近上新、排行榜、分类、专题、搜索与分集",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.4",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/huangguo.js"
+    },
+    {
+      "id": "hyj1817.huangguo.resource",
+      "title": "黄果短剧 播放源",
+      "description": "黄果短剧 HLS/MP4 播放线路；默认线路与 HEVC 线路，播放前校验 CDN 鉴权头",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.1",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/huangguo-resource.js"
+    },
+    {
+      "id": "hyj1817.heitao.home",
+      "title": "黑桃短剧",
+      "description": "黑桃短剧首页、栏目、题材、搜索、详情与分集（WeBox 插件移植）",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.0",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/heitao.js"
+    }
+  ]
+}

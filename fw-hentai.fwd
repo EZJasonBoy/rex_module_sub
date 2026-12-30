@@ -1,0 +1,94 @@
+{
+  "title": "里番",
+  "description": "Hentaimama / HStream / YinHentai / Hanime / girigiri 动漫的首页与播放源（9 个组件）",
+  "icon": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/icon.png",
+  "widgets": [
+    {
+      "id": "hyj1817.hentaimama.home",
+      "title": "Hentaimama",
+      "description": "Hentaimama 首页、系列与搜索",
+      "requiredVersion": "0.0.2",
+      "version": "1.2.0",
+      "author": "Forward Widgets",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hentaimama.js"
+    },
+    {
+      "id": "hyj1817.hentaimama.resource",
+      "title": "Hentaimama 播放源",
+      "description": "Hentaimama HLS/MP4 播放源",
+      "requiredVersion": "0.0.2",
+      "version": "1.3.1",
+      "author": "Forward Widgets",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hentaimama-resource.js"
+    },
+    {
+      "id": "hyj1817.hstream.home",
+      "title": "HStream",
+      "description": "HStream.moe 首页、搜索、详情与分集",
+      "requiredVersion": "0.0.1",
+      "version": "2.1.1",
+      "author": "hstream",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hstream.js",
+      "type": "url"
+    },
+    {
+      "id": "hyj1817.hstream.resource",
+      "title": "HStream 播放源",
+      "description": "为 Forward 提供 HStream 720p MP4 多线路",
+      "requiredVersion": "0.0.1",
+      "version": "1.0.0",
+      "author": "hstream",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hstream-resource.js",
+      "type": "url"
+    },
+    {
+      "id": "hyj1817.yinhentai.home",
+      "title": "YinHentai",
+      "description": "YinHentai 首页、中文分类、搜索、详情与分集",
+      "requiredVersion": "0.0.1",
+      "version": "1.1.0",
+      "author": "Forward Widgets",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/yinhentai.js",
+      "type": "url"
+    },
+    {
+      "id": "hyj1817.yinhentai.resource",
+      "title": "YinHentai 播放源",
+      "description": "YinHentai HLS/MP4 多线路播放源",
+      "requiredVersion": "0.0.1",
+      "version": "1.2.0",
+      "author": "Forward Widgets",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/yinhentai-resource.js",
+      "type": "url"
+    },
+    {
+      "id": "hyj1817.hanime.home",
+      "title": "Hanime",
+      "description": "Hanime.tv 首页、中文分类、搜索、详情与分集",
+      "requiredVersion": "0.0.1",
+      "version": "1.1.0",
+      "author": "Forward Widgets",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hanime.js",
+      "type": "url"
+    },
+    {
+      "id": "hyj1817.hanime.resource",
+      "title": "Hanime 播放源",
+      "description": "Hanime 多画质播放源；支持自建的已认证解析服务，并兼容旧版直链",
+      "requiredVersion": "0.0.1",
+      "version": "1.1.0",
+      "author": "Forward Widgets",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hanime-resource.js",
+      "type": "url"
+    },
+    {
+      "id": "hyj1817.girigiri.home",
+      "title": "girigiri 动漫",
+      "description": "girigiri 动漫首页、日番、搜索、详情与分集（WeBox 插件移植）",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.1",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/girigiri.js"
+    }
+  ]
+}

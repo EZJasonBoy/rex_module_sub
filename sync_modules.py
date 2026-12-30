@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync Rex module files from upstream into this repository.
+"""Sync Rex module files and group subscriptions from upstream into this repo.
 
 Only Python standard library. Run locally or from GitHub Actions:
 
@@ -10,6 +10,8 @@ Behaviour:
   existing local copy is kept untouched and the failure is reported.
 - Mirrors HYJ1817/fw-modules' widgets/*.js into modules/hyj1817/ with fixed
   Raw URLs, discovered from the upstream git tree (new widgets appear automatically).
+- Mirrors HYJ1817/fw-modules' group subscription files (fw-*.fwd) and icon.png,
+  rewriting component/icon URLs to this repository's fixed Raw addresses.
 - manifest.json / report.md / rex_module_sub.rex are rewritten only when
   a module actually changed, so unchanged runs produce no commit.
 - Exits non-zero only when every source failed.
@@ -31,6 +33,9 @@ RAW_BASE = "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main"
 FW_UPSTREAM = "https://github.com/HYJ1817/fw-modules"
 FW_RAW_BASE = "https://raw.githubusercontent.com/HYJ1817/fw-modules/main"
 FW_TREE_URL = "https://api.github.com/repos/HYJ1817/fw-modules/git/trees/main?recursive=1"
+FW_GROUP_FILES = ("fw-hentai.fwd", "fw-drama.fwd", "fw-av.fwd", "fw-movie.fwd")
+FW_ICON = "icon.png"
+FW_ICON_URL = "%s/%s" % (RAW_BASE, FW_ICON)
 
 # Each entry: one importable module file mirrored from upstream.
 # baranwang/rex-widget publishes built files to npm (@rexnow/*) via unpkg;
@@ -134,39 +139,26 @@ def git_blob_sha1(data):
     return h.hexdigest()
 
 
-def load_fw_sources(old):
-    """Discover widgets/*.js in HYJ1817/fw-modules; fall back to old manifest."""
+def fetch_fw_tree():
+    """Return upstream blob dict keyed by path, or None on failure."""
     try:
         raw, _ = fetch(FW_TREE_URL, api=True)
         tree = json.loads(raw)
         if tree.get("truncated"):
             raise RuntimeError("upstream tree response was truncated")
-        blobs = [
-            item for item in tree.get("tree", [])
+        return {
+            item["path"]: item
+            for item in tree.get("tree", [])
             if item.get("type") == "blob"
-            and item["path"].startswith("widgets/")
-            and item["path"].endswith(".js")
-            and "/" not in item["path"][len("widgets/"):]
-        ]
-        sources = []
-        for blob in sorted(blobs, key=lambda b: b["path"]):
-            name = blob["path"][len("widgets/"):]
-            stem = Path(name).stem
-            sources.append({
-                "key": "fw-" + stem,
-                "title": old.get("fw-" + stem, {}).get("title", name),
-                "author": "HYJ1817",
-                "upstream": FW_UPSTREAM,
-                "url": "%s/%s" % (FW_RAW_BASE, urllib.parse.quote(blob["path"], safe="/")),
-                "dest": "modules/hyj1817/" + name,
-                "collection_id": "hyj1817." + stem,
-                "in_collection": False,
-                "git_sha": blob["sha"],
-                "size": blob["size"],
-            })
-        return sources
+        }
     except Exception as err:  # noqa: BLE001
         print("FAIL fw-modules tree: %s (keeping existing copies)" % err)
+        return None
+
+
+def build_fw_sources(blobs, old, meta_map):
+    """Discover widgets/*.js in HYJ1817/fw-modules; fall back to old manifest."""
+    if blobs is None:
         return [
             {
                 "key": k,
@@ -181,6 +173,103 @@ def load_fw_sources(old):
             for k, e in sorted(old.items())
             if k.startswith("fw-") and e.get("path") and e.get("source_url")
         ]
+    sources = []
+    for path, blob in sorted(blobs.items()):
+        if not (path.startswith("widgets/") and path.endswith(".js")):
+            continue
+        name = path[len("widgets/"):]
+        if "/" in name:
+            continue
+        stem = Path(name).stem
+        key = "fw-" + stem
+        meta = meta_map.get("widgets/" + name, {})
+        sources.append({
+            "key": key,
+            "title": meta.get("title") or old.get(key, {}).get("title", name),
+            "author": meta.get("author") or "HYJ1817",
+            "upstream": FW_UPSTREAM,
+            "url": "%s/%s" % (FW_RAW_BASE, urllib.parse.quote(path, safe="/")),
+            "dest": "modules/hyj1817/" + name,
+            "collection_id": meta.get("id") or ("hyj1817." + stem),
+            "in_collection": False,
+            "git_sha": blob["sha"],
+            "size": blob["size"],
+            "meta_version": meta.get("version") or "",
+        })
+    return sources
+
+
+def rewrite_group_url(url):
+    """Point upstream widget/icon URLs at this repo's fixed Raw addresses."""
+    m = re.search(r"/widgets/([^/]+\.js)$", url)
+    if m:
+        return "%s/modules/hyj1817/%s" % (RAW_BASE, m.group(1))
+    if url.endswith("/icon.png"):
+        return FW_ICON_URL
+    return url
+
+
+def sync_fw_configs(blobs, old_config_sig):
+    """Sync fw-*.fwd group manifests and icon.png with rewritten URLs.
+
+    Returns (meta_map, new_config_sig, changed_files, failures).
+    """
+    old_meta = {}
+    if blobs is None:
+        for name in FW_GROUP_FILES:
+            path = ROOT / name
+            if path.exists():
+                try:
+                    for w in json.loads(path.read_text("utf-8")).get("widgets", []):
+                        m = re.search(r"/widgets/([^/]+\.js)$", w.get("url", ""))
+                        if m:
+                            old_meta["widgets/" + m.group(1)] = w
+                except Exception:  # noqa: BLE001
+                    pass
+        return old_meta, old_config_sig, [], []
+
+    meta_map = {}
+    sig = {}
+    changed = []
+    failures = []
+    targets = list(FW_GROUP_FILES) + [FW_ICON]
+    for name in targets:
+        blob = blobs.get(name)
+        if not blob:
+            failures.append((name, "missing in upstream tree"))
+            continue
+        src_url = "%s/%s" % (FW_RAW_BASE, urllib.parse.quote(name, safe="/"))
+        try:
+            data, _ = fetch(src_url)
+            if len(data) != blob["size"]:
+                raise RuntimeError("size mismatch (%d != %d)" % (len(data), blob["size"]))
+            if git_blob_sha1(data) != blob["sha"]:
+                raise RuntimeError("git blob SHA1 mismatch")
+            if name.endswith(".fwd"):
+                group = json.loads(data.decode("utf-8"))
+                group["icon"] = rewrite_group_url(group.get("icon", ""))
+                for w in group.get("widgets", []):
+                    if not w.get("url"):
+                        continue
+                    m = re.search(r"/widgets/([^/]+\.js)$", w["url"])
+                    if m:
+                        meta_map["widgets/" + m.group(1)] = w
+                    w["url"] = rewrite_group_url(w["url"])
+                data = (json.dumps(group, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+            elif not data:
+                raise RuntimeError("empty file")
+        except Exception as err:  # noqa: BLE001
+            failures.append((name, str(err)))
+            print("FAIL %s: %s (keeping existing copy)" % (name, err))
+            sig[name] = old_config_sig.get(name, "")
+            continue
+        dest = ROOT / name
+        if not dest.exists() or dest.read_bytes() != data:
+            dest.write_bytes(data)
+            changed.append(name)
+            print("OK   %s updated" % name)
+        sig[name] = hashlib.sha256(data).hexdigest()
+    return meta_map, sig, changed, failures
 
 
 def sanity_check(data):
@@ -192,24 +281,13 @@ def sanity_check(data):
     return None
 
 
-def extract_title(source, data):
-    if not source["key"].startswith("fw-"):
-        return source["title"]
-    text = data[:32768].decode("utf-8", "ignore")
-    meta = re.search(r"WidgetMetadata\s*=\s*\{", text)
-    if meta:
-        seg = text[meta.start():meta.start() + 3000]
-        m = re.search(r'title\s*:\s*"([^"]+)"', seg)
-        if m:
-            return m.group(1)
-    return source["title"]
-
-
 def extract_version(source, data, final_url):
     # unpkg redirects .../@rexnow/<pkg>@<version>/dist/... -> version in URL
     m = re.search(r"@rexnow/[^/@]+@([^/]+)/", final_url)
     if m:
         return m.group(1)
+    if source.get("meta_version"):
+        return source["meta_version"]
     text = data[:32768].decode("utf-8", "ignore")
     if source["key"].startswith("fw-"):
         # Bundled widgets put WidgetMetadata anywhere in the generated file.
@@ -227,17 +305,30 @@ def extract_version(source, data, final_url):
     return m.group(1) if m else ""
 
 
+def extract_title(source, data):
+    if not source["key"].startswith("fw-"):
+        return source["title"]
+    text = data[:32768].decode("utf-8", "ignore")
+    meta = re.search(r"WidgetMetadata\s*=\s*\{", text)
+    if meta:
+        seg = text[meta.start():meta.start() + 3000]
+        m = re.search(r'title\s*:\s*"([^"]+)"', seg)
+        if m:
+            return m.group(1)
+    return source["title"]
+
+
 def load_old_manifest():
     path = ROOT / "manifest.json"
     if path.exists():
         try:
-            return {e["key"]: e for e in json.loads(path.read_text("utf-8"))["modules"]}
+            return json.loads(path.read_text("utf-8"))
         except Exception:  # noqa: BLE001
             return {}
     return {}
 
 
-def sync_one(src, old):
+def sync_one(src, old_entries):
     """Fetch and verify one source; return (entry, failure, changed_key)."""
     dest = ROOT / src["dest"]
     try:
@@ -250,7 +341,7 @@ def sync_one(src, old):
         if "git_sha" in src and git_blob_sha1(data) != src["git_sha"]:
             raise RuntimeError("git blob SHA1 mismatch")
     except Exception as err:  # noqa: BLE001
-        return (old.get(src["key"]), (src["key"], str(err)), None)
+        return (old_entries.get(src["key"]), (src["key"], str(err)), None)
 
     digest = hashlib.sha256(data).hexdigest()
     version = extract_version(src, data, final_url)
@@ -277,11 +368,19 @@ def sync_one(src, old):
 
 
 def main():
-    old = load_old_manifest()
-    sources = SOURCES + load_fw_sources(old)
+    old_doc = load_old_manifest()
+    old = {e["key"]: e for e in old_doc.get("modules", [])}
+    blobs = fetch_fw_tree()
+    meta_map, config_sig, config_changed, config_failures = sync_fw_configs(
+        blobs, old_doc.get("fw_configs", {})
+    )
+    sources = SOURCES + build_fw_sources(blobs, old, meta_map)
     entries = []
-    failures = []
-    changed = []
+    failures = list(config_failures)
+    changed = list(config_changed)
+
+    for key, err in config_failures:
+        print("FAIL %s: %s (keeping existing copy)" % (key, err))
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         for entry, failure, updated in pool.map(lambda s: sync_one(s, old), sources):
@@ -298,7 +397,7 @@ def main():
             else:
                 print("OK   %s unchanged" % entry["key"])
 
-    if len(failures) == len(sources):
+    if len(failures) == len(sources) + len(FW_GROUP_FILES) + 1:
         print("All sources failed; nothing written.")
         return 1
 
@@ -306,12 +405,13 @@ def main():
     # so a no-change run produces no commit.
     old_sig = {k: (v.get("sha256"), v.get("version"), v.get("title")) for k, v in old.items()}
     new_sig = {e["key"]: (e["sha256"], e["version"], e["title"]) for e in entries}
-    if old_sig == new_sig and not failures:
+    if (old_sig == new_sig and not failures
+            and old_doc.get("fw_configs", {}) == config_sig):
         print("No changes; manifest/report/collection left as-is.")
         return 0
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    manifest = {"generated_at": now, "modules": entries}
+    manifest = {"generated_at": now, "modules": entries, "fw_configs": config_sig}
     (ROOT / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", "utf-8"
     )
@@ -319,9 +419,9 @@ def main():
     by_key = {e["key"]: e for e in entries}
     collection = {
         "name": "rex_module_sub",
-        "title": "Rex 模块订阅（EZJasonBoy 同步）",
+        "title": "Rex 模块订阅",
         "description": "虎牙直播 + baranwang 通用弹幕/榜单/音乐模块，每 12 小时同步上游",
-        "icon": "",
+        "icon": FW_ICON_URL,
         "logo": "",
         "widgets": [
             {
@@ -358,6 +458,9 @@ def main():
         lines.append(
             "| %s | %s | %d | %s |" % (e["title"], e["version"] or "-", e["size"], status)
         )
+    if config_changed:
+        lines += ["", "分组配置更新：", ""]
+        lines += ["- `%s`" % name for name in config_changed]
     if failures:
         lines += ["", "失败明细：", ""]
         lines += ["- `%s`：%s" % (k, msg) for k, msg in failures]

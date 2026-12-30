@@ -1,0 +1,243 @@
+{
+  "title": "AV",
+  "description": "MissAV / Jable / XChina / Avbebe / SupJav / JAVDay / 91Porn / 碧池直播 / 51吃瓜 / 91短视频 / 91AV / 涩里番 / 足控社 / 夜未央 / 欢爱视频 / MemoJav / 123AV / 糖心 Vlog（站点直连）/ GetAV 原生接口与四合一第三方模块（26 个组件）",
+  "icon": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/icon.png",
+  "widgets": [
+    {
+      "id": "hyj1817.missav.home",
+      "title": "MissAV",
+      "description": "获取 MissAV 推荐",
+      "requiredVersion": "0.0.2",
+      "version": "1.4.0",
+      "author": "𝓑𝓾𝓽𝓽𝓮𝓻𝓯𝓵𝔂",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/missav.js",
+      "type": "url"
+    },
+    {
+      "id": "hyj1817.missav.resource",
+      "title": "MissAV 播放源",
+      "description": "MissAV HLS/MP4 播放源：提取后并发测速、剔除广告与死链、按快慢排序并缓存",
+      "requiredVersion": "0.0.1",
+      "version": "1.2.1",
+      "author": "Forward Widgets",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/missav-resource.js",
+      "type": "url"
+    },
+    {
+      "id": "hyj1817.jable.home",
+      "title": "Jable",
+      "description": "修复声音&恢复大量分类",
+      "requiredVersion": "0.0.2",
+      "version": "1.3.1",
+      "author": "nibiru｜MakkaPakka｜蝴蝶（收录整理 HYJ1817）",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/jable.js"
+    },
+    {
+      "id": "hyj1817.jable.resource",
+      "title": "Jable 播放源",
+      "description": "解析 Jable 影片的 HLS 直链",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.0",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/jable-resource.js"
+    },
+    {
+      "id": "hyj1817.xchina.home",
+      "title": "XChina",
+      "description": "XChina 影片列表、分类与搜索",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.3",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/xchina.js"
+    },
+    {
+      "id": "hyj1817.xchina.resource",
+      "title": "XChina 播放源",
+      "description": "解析 XChina 影片的 HLS 直链",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.2",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/xchina-resource.js"
+    },
+    {
+      "id": "hyj1817.avbebe.home",
+      "title": "Avbebe",
+      "description": "Avbebe 动画与同人影片的列表、分类与搜索",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.1",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/avbebe.js"
+    },
+    {
+      "id": "hyj1817.avbebe.resource",
+      "title": "Avbebe 播放源",
+      "description": "解析 Avbebe 文章内嵌的 HLS 直链",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.1",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/avbebe-resource.js"
+    },
+    {
+      "id": "hyj1817.supjav.webox",
+      "title": "SupJav 新版",
+      "description": "supjav.blog 列表、分类、搜索、详情与多线路播放（WeBox 插件移植：多镜像、embed 接口探测、packer 解包、广告过滤）",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.2",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/supjav-webox.js"
+    },
+    {
+      "id": "hyj1817.javday.home",
+      "title": "JAVDay",
+      "description": "JAVDay 最新、人气、新作、有码、无码、无码流出、杏吧、玩偶姐姐、国产 AV 与国产厂商",
+      "requiredVersion": "0.0.2",
+      "version": "1.2.0",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/javday.js"
+    },
+    {
+      "id": "hyj1817.porn91.home",
+      "title": "91Porn",
+      "description": "91Porn",
+      "requiredVersion": "0.0.1",
+      "version": "0.9.6",
+      "author": "網路（收录整理 HYJ1817）",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/porn91.js"
+    },
+    {
+      "id": "hyj1817.bitchlives.home",
+      "title": "Bitch Lives",
+      "description": "Bitch Lives",
+      "requiredVersion": "0.0.1",
+      "version": "1.0.2",
+      "author": "上游：VEUS（收录整理 HYJ1817）",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/bitchlives.js"
+    },
+    {
+      "id": "hyj1817.gua51.home",
+      "title": "51吃瓜",
+      "description": "51吃瓜网：每日大赛、热门大瓜、网红黑料等分类，搜索、详情与 HLS 播放",
+      "requiredVersion": "0.0.2",
+      "version": "1.1.0",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/gua51.js"
+    },
+    {
+      "id": "hyj1817.dsp91.home",
+      "title": "91短视频",
+      "description": "91短视频：推荐、热点、原创、短剧等分类，搜索、详情与 HLS 播放（WeBox 插件移植）",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.1",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/dsp91.js"
+    },
+    {
+      "id": "hyj1817.av91.home",
+      "title": "91AV",
+      "description": "91AV：最新创作、热门影片、VIP 专区、中文字幕、各传媒等 14 个分类，搜索、详情与 HLS 播放（WeBox 插件移植）",
+      "requiredVersion": "0.0.2",
+      "version": "1.0.1",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/av91.js"
+    },
+    {
+      "id": "hyj1817.serifan.rex",
+      "title": "涩里番",
+      "description": "热门、分类（含短剧分集）、搜索、详情与多线路播放。直接读取站点 API，游客会话独立。",
+      "requiredVersion": "0.0.2",
+      "version": "0.2.1",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/serifan.js"
+    },
+    {
+      "id": "hyj1817.zukong.rex",
+      "title": "足控社",
+      "description": "热门、最新、7 日好评、试看、分类、搜索、详情与播放线路。游客直连，号池走本机 QX 桥接。",
+      "requiredVersion": "0.0.2",
+      "version": "0.3.0",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/zukong.js"
+    },
+    {
+      "id": "hyj1817.yeweiyang.rex",
+      "title": "夜未央",
+      "description": "最新、热门、系列、搜索、详情与播放。直连站点公开接口，无需登录。",
+      "requiredVersion": "0.0.2",
+      "version": "0.2.0",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/yeweiyang.js"
+    },
+    {
+      "id": "hyj1817.huanai.rex",
+      "title": "欢爱视频",
+      "description": "最新、推荐合集、分类、搜索、详情与播放。直连站点公开接口，无需登录。",
+      "requiredVersion": "0.0.2",
+      "version": "0.2.0",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/huanai.js"
+    },
+    {
+      "id": "hyj1817.memojav.rex",
+      "title": "MemoJav",
+      "description": "首页热门、最新、最佳、分类、番号搜索与正片 HLS（直连站点页面）",
+      "requiredVersion": "0.0.2",
+      "version": "0.1.0",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/memojav.js"
+    },
+    {
+      "id": "hyj1817.av123.rex",
+      "title": "123AV",
+      "description": "首页推荐、新发布、热门、热播榜、分类筛选、搜索与多线路 HLS（直连站点页面）",
+      "requiredVersion": "0.0.2",
+      "version": "0.1.0",
+      "author": "HYJ1817",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/av123.js"
+    },
+    {
+      "id": "hyj1817.tangxin.home",
+      "title": "糖心Vlog",
+      "description": "糖心 Vlog：全部作品、原创精选、高清无码、按博主与题材，关键词搜索、详情与 HLS 播放（站点直连，无需 QX）",
+      "requiredVersion": "0.0.1",
+      "version": "1.1.0",
+      "author": "HYJ1817（WeBox 插件移植）",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/tangxin.js"
+    },
+    {
+      "id": "user.getav",
+      "title": "GetAV",
+      "description": "GetAV 原生接口：热门 / 最新 / 有码 / 无码 / 4K / 字幕 / AI 去码列表，番号搜索与多画质线路",
+      "requiredVersion": "0.0.1",
+      "version": "1.0.0",
+      "author": "HYJ1817（WeBox 插件移植）",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/getav.js"
+    },
+    {
+      "id": "user.one",
+      "title": "ONE一个",
+      "description": "ONE 一个 · 影视类内容（直连官方接口，游客 token 自动获取）",
+      "requiredVersion": "0.0.1",
+      "version": "2.2.0",
+      "author": "YG",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/one.js"
+    },
+    {
+      "id": "user.perverzija",
+      "title": "Perverzija Tube",
+      "description": "tube.perverzija.com 列表、片商、标签、搜索与 XtremeStream 播放源",
+      "requiredVersion": "0.0.1",
+      "version": "1.2.0",
+      "author": "Tiamo",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/perverzija.js"
+    },
+    {
+      "id": "user.supjav",
+      "title": "SupJav",
+      "description": "supjav.blog 列表、分类、搜索与 upload18 HLS 播放源",
+      "requiredVersion": "0.0.1",
+      "version": "1.3.0",
+      "author": "Tiamo",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/supjav.js"
+    }
+  ]
+}
