@@ -26,7 +26,7 @@
       "title": "黑桃短剧",
       "description": "黑桃短剧首页、栏目、题材、搜索、详情与分集（WeBox 插件移植）",
       "requiredVersion": "0.0.2",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "HYJ1817",
       "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/heitao.js"
     }

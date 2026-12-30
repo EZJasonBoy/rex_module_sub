@@ -28,8 +28,8 @@
       "requiredVersion": "0.0.1",
       "version": "2.1.1",
       "author": "hstream",
-      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hstream.js",
-      "type": "url"
+      "type": "url",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hstream.js"
     },
     {
       "id": "hyj1817.hstream.resource",
@@ -38,8 +38,8 @@
       "requiredVersion": "0.0.1",
       "version": "1.0.0",
       "author": "hstream",
-      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hstream-resource.js",
-      "type": "url"
+      "type": "url",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hstream-resource.js"
     },
     {
       "id": "hyj1817.yinhentai.home",
@@ -48,8 +48,8 @@
       "requiredVersion": "0.0.1",
       "version": "1.1.0",
       "author": "Forward Widgets",
-      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/yinhentai.js",
-      "type": "url"
+      "type": "url",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/yinhentai.js"
     },
     {
       "id": "hyj1817.yinhentai.resource",
@@ -58,8 +58,8 @@
       "requiredVersion": "0.0.1",
       "version": "1.2.0",
       "author": "Forward Widgets",
-      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/yinhentai-resource.js",
-      "type": "url"
+      "type": "url",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/yinhentai-resource.js"
     },
     {
       "id": "hyj1817.hanime.home",
@@ -68,8 +68,8 @@
       "requiredVersion": "0.0.1",
       "version": "1.1.0",
       "author": "Forward Widgets",
-      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hanime.js",
-      "type": "url"
+      "type": "url",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hanime.js"
     },
     {
       "id": "hyj1817.hanime.resource",
@@ -78,15 +78,15 @@
       "requiredVersion": "0.0.1",
       "version": "1.1.0",
       "author": "Forward Widgets",
-      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hanime-resource.js",
-      "type": "url"
+      "type": "url",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hanime-resource.js"
     },
     {
       "id": "hyj1817.girigiri.home",
       "title": "girigiri 动漫",
       "description": "girigiri 动漫首页、日番、搜索、详情与分集（WeBox 插件移植）",
       "requiredVersion": "0.0.2",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "HYJ1817",
       "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/girigiri.js"
     }

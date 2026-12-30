@@ -10,15 +10,15 @@
       "requiredVersion": "0.0.1",
       "version": "1.0.1",
       "author": "Forward Widgets",
-      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/4kvm-resource.js",
-      "type": "url"
+      "type": "url",
+      "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/4kvm-resource.js"
     },
     {
       "id": "hyj1817.maccms.resource",
       "title": "苹果CMS 聚合源",
       "description": "苹果CMS/MacCMS 通用聚合播放源：多站可配、自动翻页、片名归一化匹配、解析型线路可选",
       "requiredVersion": "0.0.1",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "HYJ1817",
       "url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/maccms-source.js"
     }
