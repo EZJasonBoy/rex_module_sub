@@ -219,6 +219,8 @@ def main():
         "name": "rex_module_sub",
         "title": "Rex 模块订阅（EZJasonBoy 同步）",
         "description": "虎牙直播 + baranwang 通用弹幕/榜单/音乐模块，每 12 小时同步上游",
+        "icon": "",
+        "logo": "",
         "widgets": [
             {
                 "id": src["collection_id"],
