@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-30T03:48Z",
+  "modules": [
+    {
+      "key": "huya-live",
+      "title": "虎牙直播",
+      "author": "ukonic",
+      "version": "0.3.21",
+      "upstream": "https://github.com/ukonic/Rex-HuyaLive",
+      "source_url": "https://raw.githubusercontent.com/ukonic/Rex-HuyaLive/main/Rex-Huya-Live.js",
+      "path": "modules/huya/Rex-Huya-Live.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/huya/Rex-Huya-Live.js",
+      "sha256": "b018f244f125844aea6b0803e0f24747d2bea5828465265c7cf56a9649f8c9d5",
+      "size": 68854
+    },
+    {
+      "key": "danmu-universal",
+      "title": "通用弹幕",
+      "author": "baranwang",
+      "version": "0.19.1",
+      "upstream": "https://github.com/baranwang/rex-widget/tree/main/apps/danmu-universal",
+      "source_url": "https://unpkg.com/@rexnow/danmu-universal",
+      "path": "modules/baranwang/danmu-universal.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/baranwang/danmu-universal.js",
+      "sha256": "e0ba8d0cf04a5637998d21ab038afbb10b009dc9280769caa054a0da0fc9be6f",
+      "size": 1881917
+    },
+    {
+      "key": "danmu-universal-lite",
+      "title": "通用弹幕（精简版）",
+      "author": "baranwang",
+      "version": "0.19.1",
+      "upstream": "https://github.com/baranwang/rex-widget/tree/main/apps/danmu-universal",
+      "source_url": "https://unpkg.com/@rexnow/danmu-universal/lite",
+      "path": "modules/baranwang/danmu-universal.lite.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/baranwang/danmu-universal.lite.js",
+      "sha256": "a04929da00d56cd06bdeefde30ad444dff74bfc8634531ba0e311dd14da72075",
+      "size": 1879825
+    },
+    {
+      "key": "charts-universal",
+      "title": "通用榜单",
+      "author": "baranwang",
+      "version": "0.2.3",
+      "upstream": "https://github.com/baranwang/rex-widget/tree/main/apps/charts-universal",
+      "source_url": "https://unpkg.com/@rexnow/charts-universal",
+      "path": "modules/baranwang/charts-universal.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/baranwang/charts-universal.js",
+      "sha256": "836a7df96a7e1e48b9f6b0a2c82ab36832f2e4800762fa78f814eb3e7bae0aec",
+      "size": 1115801
+    },
+    {
+      "key": "youtube-music",
+      "title": "YouTube Music",
+      "author": "baranwang",
+      "version": "0.4.2",
+      "upstream": "https://github.com/baranwang/rex-widget/tree/main/apps/youtube-music",
+      "source_url": "https://unpkg.com/@rexnow/youtube-music",
+      "path": "modules/baranwang/youtube-music.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/baranwang/youtube-music.js",
+      "sha256": "165aec84c442bcab5061e31beb87897440b025df4aa391c74db853b15193dcf9",
+      "size": 118784
+    },
+    {
+      "key": "lizhi",
+      "title": "李志",
+      "author": "baranwang",
+      "version": "0.2.0",
+      "upstream": "https://github.com/baranwang/rex-widget/tree/main/apps/lizhi",
+      "source_url": "https://unpkg.com/@rexnow/lizhi",
+      "path": "modules/baranwang/lizhi.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/baranwang/lizhi.js",
+      "sha256": "c49734d01344677f076f4b869058a9e8fbd53eb0c35d73853dc257582de54d7c",
+      "size": 47979
+    },
+    {
+      "key": "netease-music",
+      "title": "网易云音乐",
+      "author": "baranwang",
+      "version": "0.4.3",
+      "upstream": "https://github.com/baranwang/rex-widget/tree/main/apps/netease-music",
+      "source_url": "https://unpkg.com/@rexnow/netease-music",
+      "path": "modules/baranwang/netease-music.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/baranwang/netease-music.js",
+      "sha256": "08c350c34ce4d46d6de48f8e402339cb53b34fa555c7cab8a70e5602e98b5118",
+      "size": 176834
+    }
+  ]
+}
