@@ -8,6 +8,8 @@ Only Python standard library. Run locally or from GitHub Actions:
 Behaviour:
 - Fetches each upstream file; on failure or a failed sanity check the
   existing local copy is kept untouched and the failure is reported.
+- Mirrors HYJ1817/fw-modules' widgets/*.js into modules/hyj1817/ with fixed
+  Raw URLs, discovered from the upstream git tree (new widgets appear automatically).
 - manifest.json / report.md / rex_module_sub.rex are rewritten only when
   a module actually changed, so unchanged runs produce no commit.
 - Exits non-zero only when every source failed.
@@ -18,12 +20,17 @@ import json
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RAW_BASE = "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main"
+FW_UPSTREAM = "https://github.com/HYJ1817/fw-modules"
+FW_RAW_BASE = "https://raw.githubusercontent.com/HYJ1817/fw-modules/main"
+FW_TREE_URL = "https://api.github.com/repos/HYJ1817/fw-modules/git/trees/main?recursive=1"
 
 # Each entry: one importable module file mirrored from upstream.
 # baranwang/rex-widget publishes built files to npm (@rexnow/*) via unpkg;
@@ -102,14 +109,15 @@ SOURCES = [
 ]
 
 
-def fetch(url):
+def fetch(url, api=False):
     """Return (bytes, final_url). Retries transient failures."""
     last_err = None
     for attempt in range(3):
         try:
-            req = urllib.request.Request(
-                url, headers={"User-Agent": "rex_module_sub-sync/1.0"}
-            )
+            headers = {"User-Agent": "rex_module_sub-sync/1.0"}
+            if api:
+                headers["Accept"] = "application/vnd.github+json"
+            req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=60) as resp:
                 return resp.read(), resp.url
         except Exception as err:  # noqa: BLE001 - report and keep old copy
@@ -119,8 +127,64 @@ def fetch(url):
     raise RuntimeError(str(last_err))
 
 
+def git_blob_sha1(data):
+    h = hashlib.sha1()
+    h.update(b"blob %d\0" % len(data))
+    h.update(data)
+    return h.hexdigest()
+
+
+def load_fw_sources(old):
+    """Discover widgets/*.js in HYJ1817/fw-modules; fall back to old manifest."""
+    try:
+        raw, _ = fetch(FW_TREE_URL, api=True)
+        tree = json.loads(raw)
+        if tree.get("truncated"):
+            raise RuntimeError("upstream tree response was truncated")
+        blobs = [
+            item for item in tree.get("tree", [])
+            if item.get("type") == "blob"
+            and item["path"].startswith("widgets/")
+            and item["path"].endswith(".js")
+            and "/" not in item["path"][len("widgets/"):]
+        ]
+        sources = []
+        for blob in sorted(blobs, key=lambda b: b["path"]):
+            name = blob["path"][len("widgets/"):]
+            stem = Path(name).stem
+            sources.append({
+                "key": "fw-" + stem,
+                "title": old.get("fw-" + stem, {}).get("title", name),
+                "author": "HYJ1817",
+                "upstream": FW_UPSTREAM,
+                "url": "%s/%s" % (FW_RAW_BASE, urllib.parse.quote(blob["path"], safe="/")),
+                "dest": "modules/hyj1817/" + name,
+                "collection_id": "hyj1817." + stem,
+                "in_collection": False,
+                "git_sha": blob["sha"],
+                "size": blob["size"],
+            })
+        return sources
+    except Exception as err:  # noqa: BLE001
+        print("FAIL fw-modules tree: %s (keeping existing copies)" % err)
+        return [
+            {
+                "key": k,
+                "title": e.get("title", k),
+                "author": "HYJ1817",
+                "upstream": FW_UPSTREAM,
+                "url": e.get("source_url", ""),
+                "dest": e.get("path", ""),
+                "collection_id": "hyj1817." + k[3:],
+                "in_collection": False,
+            }
+            for k, e in sorted(old.items())
+            if k.startswith("fw-") and e.get("path") and e.get("source_url")
+        ]
+
+
 def sanity_check(data):
-    if len(data) < 1024:
+    if len(data) < 100:
         return "file too small (%d bytes)" % len(data)
     head = data[:512].lstrip().lower()
     if head.startswith(b"<!doctype") or head.startswith(b"<html"):
@@ -128,13 +192,34 @@ def sanity_check(data):
     return None
 
 
+def extract_title(source, data):
+    if not source["key"].startswith("fw-"):
+        return source["title"]
+    text = data[:32768].decode("utf-8", "ignore")
+    meta = re.search(r"WidgetMetadata\s*=\s*\{", text)
+    if meta:
+        seg = text[meta.start():meta.start() + 3000]
+        m = re.search(r'title\s*:\s*"([^"]+)"', seg)
+        if m:
+            return m.group(1)
+    return source["title"]
+
+
 def extract_version(source, data, final_url):
     # unpkg redirects .../@rexnow/<pkg>@<version>/dist/... -> version in URL
     m = re.search(r"@rexnow/[^/@]+@([^/]+)/", final_url)
     if m:
         return m.group(1)
-    # Plain JS modules declare version in the WidgetMetadata header.
-    head = data[:2048].decode("utf-8", "ignore")
+    text = data[:32768].decode("utf-8", "ignore")
+    if source["key"].startswith("fw-"):
+        # Bundled widgets put WidgetMetadata anywhere in the generated file.
+        meta = re.search(r"WidgetMetadata\s*=\s*\{", text)
+        if meta:
+            seg = text[meta.start():meta.start() + 3000]
+            m = re.search(r'version\s*:\s*"([^"]+)"', seg)
+            if m:
+                return m.group(1)
+    head = text[:2048]
     m = re.search(r'"version"\s*:\s*"([^"]+)"', head)
     if m:
         return m.group(1)
@@ -152,58 +237,75 @@ def load_old_manifest():
     return {}
 
 
+def sync_one(src, old):
+    """Fetch and verify one source; return (entry, failure, changed_key)."""
+    dest = ROOT / src["dest"]
+    try:
+        data, final_url = fetch(src["url"])
+        problem = sanity_check(data)
+        if problem:
+            raise RuntimeError(problem)
+        if "size" in src and len(data) != src["size"]:
+            raise RuntimeError("size mismatch (%d != %d)" % (len(data), src["size"]))
+        if "git_sha" in src and git_blob_sha1(data) != src["git_sha"]:
+            raise RuntimeError("git blob SHA1 mismatch")
+    except Exception as err:  # noqa: BLE001
+        return (old.get(src["key"]), (src["key"], str(err)), None)
+
+    digest = hashlib.sha256(data).hexdigest()
+    version = extract_version(src, data, final_url)
+    title = extract_title(src, data)
+    entry = {
+        "key": src["key"],
+        "title": title,
+        "author": src["author"],
+        "version": version,
+        "upstream": src["upstream"],
+        "source_url": src["url"],
+        "path": src["dest"],
+        "raw_url": "%s/%s" % (RAW_BASE, src["dest"]),
+        "sha256": digest,
+        "size": len(data),
+    }
+    if dest.exists() and hashlib.sha256(dest.read_bytes()).hexdigest() == digest:
+        return (entry, None, "")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(dest.name + ".tmp")
+    tmp.write_bytes(data)
+    tmp.replace(dest)
+    return (entry, None, src["key"])
+
+
 def main():
     old = load_old_manifest()
+    sources = SOURCES + load_fw_sources(old)
     entries = []
     failures = []
     changed = []
 
-    for src in SOURCES:
-        dest = ROOT / src["dest"]
-        try:
-            data, final_url = fetch(src["url"])
-            problem = sanity_check(data)
-            if problem:
-                raise RuntimeError(problem)
-        except Exception as err:  # noqa: BLE001
-            failures.append((src["key"], str(err)))
-            print("FAIL %s: %s (keeping existing copy)" % (src["key"], err))
-            if src["key"] in old:
-                entries.append(old[src["key"]])
-            continue
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for entry, failure, updated in pool.map(lambda s: sync_one(s, old), sources):
+            if failure:
+                failures.append(failure)
+                print("FAIL %s: %s (keeping existing copy)" % failure)
+                if entry:
+                    entries.append(entry)
+                continue
+            entries.append(entry)
+            if updated:
+                changed.append(updated)
+                print("OK   %s updated (%d bytes)" % (updated, entry["size"]))
+            else:
+                print("OK   %s unchanged" % entry["key"])
 
-        digest = hashlib.sha256(data).hexdigest()
-        version = extract_version(src, data, final_url)
-        entry = {
-            "key": src["key"],
-            "title": src["title"],
-            "author": src["author"],
-            "version": version,
-            "upstream": src["upstream"],
-            "source_url": src["url"],
-            "path": src["dest"],
-            "raw_url": "%s/%s" % (RAW_BASE, src["dest"]),
-            "sha256": digest,
-            "size": len(data),
-        }
-        entries.append(entry)
-
-        if dest.exists() and hashlib.sha256(dest.read_bytes()).hexdigest() == digest:
-            print("OK   %s v%s unchanged" % (src["key"], version or "?"))
-        else:
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(data)
-            changed.append(src["key"])
-            print("OK   %s v%s updated (%d bytes)" % (src["key"], version or "?", len(data)))
-
-    if len(failures) == len(SOURCES):
+    if len(failures) == len(sources):
         print("All sources failed; nothing written.")
         return 1
 
     # Rewrite generated files only when the module set actually changed,
     # so a no-change run produces no commit.
-    old_sig = {k: (v.get("sha256"), v.get("version")) for k, v in old.items()}
-    new_sig = {e["key"]: (e["sha256"], e["version"]) for e in entries}
+    old_sig = {k: (v.get("sha256"), v.get("version"), v.get("title")) for k, v in old.items()}
+    new_sig = {e["key"]: (e["sha256"], e["version"], e["title"]) for e in entries}
     if old_sig == new_sig and not failures:
         print("No changes; manifest/report/collection left as-is.")
         return 0
@@ -232,7 +334,7 @@ def main():
                 "icon": "",
                 "url": by_key[src["key"]]["raw_url"],
             }
-            for src in SOURCES
+            for src in sources
             if src["in_collection"] and src["key"] in by_key
         ],
     }
