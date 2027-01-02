@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T20:13Z",
+  "generated_at": "2027-01-02T06:54Z",
   "modules": [
     {
       "key": "huya-live",
@@ -88,7 +88,7 @@
     {
       "key": "fw-4kvm-resource",
       "title": "4KVM 播放源",
-      "author": "HYJ1817",
+      "author": "Forward Widgets",
       "version": "1.0.1",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/4kvm-resource.js",
@@ -122,18 +122,6 @@
       "size": 63443
     },
     {
-      "key": "fw-avbebe",
-      "title": "Avbebe",
-      "author": "HYJ1817",
-      "version": "1.0.1",
-      "upstream": "https://github.com/HYJ1817/fw-modules",
-      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/avbebe.js",
-      "path": "modules/hyj1817/avbebe.js",
-      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/avbebe.js",
-      "sha256": "155cc9d3b0998d20bd37acfdc73b856993370e0726fa0344b56f40f33a8da770",
-      "size": 9971
-    },
-    {
       "key": "fw-avbebe-resource",
       "title": "Avbebe 播放源",
       "author": "HYJ1817",
@@ -146,9 +134,21 @@
       "size": 5883
     },
     {
+      "key": "fw-avbebe",
+      "title": "Avbebe",
+      "author": "HYJ1817",
+      "version": "1.0.1",
+      "upstream": "https://github.com/HYJ1817/fw-modules",
+      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/avbebe.js",
+      "path": "modules/hyj1817/avbebe.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/avbebe.js",
+      "sha256": "155cc9d3b0998d20bd37acfdc73b856993370e0726fa0344b56f40f33a8da770",
+      "size": 9971
+    },
+    {
       "key": "fw-bitchlives",
       "title": "Bitch Lives",
-      "author": "HYJ1817",
+      "author": "上游：VEUS（收录整理 HYJ1817）",
       "version": "1.0.2",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/bitchlives.js",
@@ -220,7 +220,7 @@
     {
       "key": "fw-getav",
       "title": "GetAV",
-      "author": "HYJ1817",
+      "author": "HYJ1817（WeBox 插件移植）",
       "version": "1.0.0",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/getav.js",
@@ -254,21 +254,9 @@
       "size": 24601
     },
     {
-      "key": "fw-hanime",
-      "title": "Hanime",
-      "author": "HYJ1817",
-      "version": "1.1.0",
-      "upstream": "https://github.com/HYJ1817/fw-modules",
-      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/hanime.js",
-      "path": "modules/hyj1817/hanime.js",
-      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hanime.js",
-      "sha256": "9c72261b355fcd7a51414bf6a2eb7aa5222e00b16bf75634fbd925dd283e9bb2",
-      "size": 13791
-    },
-    {
       "key": "fw-hanime-resource",
       "title": "Hanime 播放源",
-      "author": "HYJ1817",
+      "author": "Forward Widgets",
       "version": "1.1.0",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/hanime-resource.js",
@@ -276,6 +264,18 @@
       "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hanime-resource.js",
       "sha256": "24d18be743e06780b79c3860e76c1f302dd23162839a63e2e18db8af58580af3",
       "size": 6232
+    },
+    {
+      "key": "fw-hanime",
+      "title": "Hanime",
+      "author": "Forward Widgets",
+      "version": "1.1.0",
+      "upstream": "https://github.com/HYJ1817/fw-modules",
+      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/hanime.js",
+      "path": "modules/hyj1817/hanime.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hanime.js",
+      "sha256": "9c72261b355fcd7a51414bf6a2eb7aa5222e00b16bf75634fbd925dd283e9bb2",
+      "size": 13791
     },
     {
       "key": "fw-heitao",
@@ -290,21 +290,9 @@
       "size": 57515
     },
     {
-      "key": "fw-hentaimama",
-      "title": "Hentaimama",
-      "author": "HYJ1817",
-      "version": "1.2.0",
-      "upstream": "https://github.com/HYJ1817/fw-modules",
-      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/hentaimama.js",
-      "path": "modules/hyj1817/hentaimama.js",
-      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hentaimama.js",
-      "sha256": "947fc243a82708d6d283c721d6ff4249efff1b5f8f87c5617bbb76e1a760c8b8",
-      "size": 2086
-    },
-    {
       "key": "fw-hentaimama-resource",
       "title": "Hentaimama 播放源",
-      "author": "HYJ1817",
+      "author": "Forward Widgets",
       "version": "1.3.1",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/hentaimama-resource.js",
@@ -314,21 +302,21 @@
       "size": 5396
     },
     {
-      "key": "fw-hstream",
-      "title": "HStream",
-      "author": "HYJ1817",
-      "version": "2.1.1",
+      "key": "fw-hentaimama",
+      "title": "Hentaimama",
+      "author": "Forward Widgets",
+      "version": "1.2.0",
       "upstream": "https://github.com/HYJ1817/fw-modules",
-      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/hstream.js",
-      "path": "modules/hyj1817/hstream.js",
-      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hstream.js",
-      "sha256": "a4a033a6bf9f5b71bcbd796ce9d590c1acbe6f8bfde11bdae27f3aa00230d32b",
-      "size": 10746
+      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/hentaimama.js",
+      "path": "modules/hyj1817/hentaimama.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hentaimama.js",
+      "sha256": "947fc243a82708d6d283c721d6ff4249efff1b5f8f87c5617bbb76e1a760c8b8",
+      "size": 2086
     },
     {
       "key": "fw-hstream-resource",
       "title": "HStream 播放源",
-      "author": "HYJ1817",
+      "author": "hstream",
       "version": "1.0.0",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/hstream-resource.js",
@@ -336,6 +324,18 @@
       "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hstream-resource.js",
       "sha256": "1873ff1ba83169423b465b72584b2331b648ede5540c208f1771946e6adc1d7d",
       "size": 8050
+    },
+    {
+      "key": "fw-hstream",
+      "title": "HStream",
+      "author": "hstream",
+      "version": "2.1.1",
+      "upstream": "https://github.com/HYJ1817/fw-modules",
+      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/hstream.js",
+      "path": "modules/hyj1817/hstream.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/hstream.js",
+      "sha256": "a4a033a6bf9f5b71bcbd796ce9d590c1acbe6f8bfde11bdae27f3aa00230d32b",
+      "size": 10746
     },
     {
       "key": "fw-huanai",
@@ -350,22 +350,10 @@
       "size": 15605
     },
     {
-      "key": "fw-huangguo",
-      "title": "黄果短剧",
-      "author": "HYJ1817",
-      "version": "",
-      "upstream": "https://github.com/HYJ1817/fw-modules",
-      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/huangguo.js",
-      "path": "modules/hyj1817/huangguo.js",
-      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/huangguo.js",
-      "sha256": "a3d0a5b946e95746286d2e6cb66973ce0d6fb51c0518d3946e4acf8cad33b189",
-      "size": 44666
-    },
-    {
       "key": "fw-huangguo-resource",
       "title": "黄果短剧 播放源",
       "author": "HYJ1817",
-      "version": "",
+      "version": "1.0.1",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/huangguo-resource.js",
       "path": "modules/hyj1817/huangguo-resource.js",
@@ -374,16 +362,16 @@
       "size": 39133
     },
     {
-      "key": "fw-jable",
-      "title": "Jable",
+      "key": "fw-huangguo",
+      "title": "黄果短剧",
       "author": "HYJ1817",
-      "version": "1.3.1",
+      "version": "1.0.4",
       "upstream": "https://github.com/HYJ1817/fw-modules",
-      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/jable.js",
-      "path": "modules/hyj1817/jable.js",
-      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/jable.js",
-      "sha256": "b2eff27fc513ecbbafb74877d389ed0ec1682acf361dcc4ffe1d2a3da7411667",
-      "size": 65618
+      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/huangguo.js",
+      "path": "modules/hyj1817/huangguo.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/huangguo.js",
+      "sha256": "a3d0a5b946e95746286d2e6cb66973ce0d6fb51c0518d3946e4acf8cad33b189",
+      "size": 44666
     },
     {
       "key": "fw-jable-resource",
@@ -396,6 +384,18 @@
       "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/jable-resource.js",
       "sha256": "fff700e1890d9063b240337862796d7fe9cafe248ea13a2d505ce0a443ed7207",
       "size": 3552
+    },
+    {
+      "key": "fw-jable",
+      "title": "Jable",
+      "author": "nibiru｜MakkaPakka｜蝴蝶（收录整理 HYJ1817）",
+      "version": "1.3.1",
+      "upstream": "https://github.com/HYJ1817/fw-modules",
+      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/jable.js",
+      "path": "modules/hyj1817/jable.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/jable.js",
+      "sha256": "b2eff27fc513ecbbafb74877d389ed0ec1682acf361dcc4ffe1d2a3da7411667",
+      "size": 65618
     },
     {
       "key": "fw-javday",
@@ -413,7 +413,7 @@
       "key": "fw-maccms-source",
       "title": "苹果CMS 聚合源",
       "author": "HYJ1817",
-      "version": "",
+      "version": "1.0.1",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/maccms-source.js",
       "path": "modules/hyj1817/maccms-source.js",
@@ -434,21 +434,9 @@
       "size": 27148
     },
     {
-      "key": "fw-missav",
-      "title": "MissAV",
-      "author": "HYJ1817",
-      "version": "1.4.0",
-      "upstream": "https://github.com/HYJ1817/fw-modules",
-      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/missav.js",
-      "path": "modules/hyj1817/missav.js",
-      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/missav.js",
-      "sha256": "dcc4b409ba41e7f8b4e130ff8d4ff0b331504d6dd7dda98dce88e9782ad32242",
-      "size": 76986
-    },
-    {
       "key": "fw-missav-resource",
       "title": "MissAV 播放源",
-      "author": "HYJ1817",
+      "author": "Forward Widgets",
       "version": "1.2.2",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/missav-resource.js",
@@ -456,6 +444,18 @@
       "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/missav-resource.js",
       "sha256": "227654408c4f8d7ba4179ec3c3f359780b09dfac27818de91d0d0971782d4dd9",
       "size": 8370
+    },
+    {
+      "key": "fw-missav",
+      "title": "MissAV",
+      "author": "𝓑𝓾𝓽𝓽𝓮𝓻𝓯𝓵𝔂",
+      "version": "1.4.0",
+      "upstream": "https://github.com/HYJ1817/fw-modules",
+      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/missav.js",
+      "path": "modules/hyj1817/missav.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/missav.js",
+      "sha256": "dcc4b409ba41e7f8b4e130ff8d4ff0b331504d6dd7dda98dce88e9782ad32242",
+      "size": 76986
     },
     {
       "key": "fw-newav",
@@ -472,7 +472,7 @@
     {
       "key": "fw-one",
       "title": "ONE一个",
-      "author": "HYJ1817",
+      "author": "YG",
       "version": "2.2.0",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/one.js",
@@ -484,7 +484,7 @@
     {
       "key": "fw-perverzija",
       "title": "Perverzija Tube",
-      "author": "HYJ1817",
+      "author": "Tiamo",
       "version": "1.2.0",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/perverzija.js",
@@ -496,7 +496,7 @@
     {
       "key": "fw-porn91",
       "title": "分类",
-      "author": "HYJ1817",
+      "author": "網路（收录整理 HYJ1817）",
       "version": "0.9.6",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/porn91.js",
@@ -518,18 +518,6 @@
       "size": 45266
     },
     {
-      "key": "fw-supjav",
-      "title": "SupJav",
-      "author": "HYJ1817",
-      "version": "1.3.0",
-      "upstream": "https://github.com/HYJ1817/fw-modules",
-      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/supjav.js",
-      "path": "modules/hyj1817/supjav.js",
-      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/supjav.js",
-      "sha256": "35a6eb0e84bbb95038d599ebd11c45f93d151bf8237ac3d25551e47988cbbdfc",
-      "size": 32899
-    },
-    {
       "key": "fw-supjav-webox",
       "title": "SupJav 新版",
       "author": "HYJ1817",
@@ -542,9 +530,21 @@
       "size": 61986
     },
     {
+      "key": "fw-supjav",
+      "title": "SupJav",
+      "author": "Tiamo",
+      "version": "1.3.0",
+      "upstream": "https://github.com/HYJ1817/fw-modules",
+      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/supjav.js",
+      "path": "modules/hyj1817/supjav.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/supjav.js",
+      "sha256": "35a6eb0e84bbb95038d599ebd11c45f93d151bf8237ac3d25551e47988cbbdfc",
+      "size": 32899
+    },
+    {
       "key": "fw-tangxin",
       "title": "糖心Vlog",
-      "author": "HYJ1817",
+      "author": "HYJ1817（WeBox 插件移植）",
       "version": "1.1.0",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/tangxin.js",
@@ -552,18 +552,6 @@
       "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/tangxin.js",
       "sha256": "ed57a936598d098b8a337b502d828210b65b23412d8c39ff3678bad5b5b8a081",
       "size": 18656
-    },
-    {
-      "key": "fw-xchina",
-      "title": "XChina",
-      "author": "HYJ1817",
-      "version": "1.0.3",
-      "upstream": "https://github.com/HYJ1817/fw-modules",
-      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/xchina.js",
-      "path": "modules/hyj1817/xchina.js",
-      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/xchina.js",
-      "sha256": "b4aa50be4aea3730a31bb8ec2880ad8836d5b88e85e890d19396199bb960cd78",
-      "size": 12809
     },
     {
       "key": "fw-xchina-resource",
@@ -578,6 +566,18 @@
       "size": 5536
     },
     {
+      "key": "fw-xchina",
+      "title": "XChina",
+      "author": "HYJ1817",
+      "version": "1.0.3",
+      "upstream": "https://github.com/HYJ1817/fw-modules",
+      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/xchina.js",
+      "path": "modules/hyj1817/xchina.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/xchina.js",
+      "sha256": "b4aa50be4aea3730a31bb8ec2880ad8836d5b88e85e890d19396199bb960cd78",
+      "size": 12809
+    },
+    {
       "key": "fw-yeweiyang",
       "title": "夜未央",
       "author": "HYJ1817",
@@ -590,21 +590,9 @@
       "size": 14536
     },
     {
-      "key": "fw-yinhentai",
-      "title": "YinHentai",
-      "author": "HYJ1817",
-      "version": "1.1.0",
-      "upstream": "https://github.com/HYJ1817/fw-modules",
-      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/yinhentai.js",
-      "path": "modules/hyj1817/yinhentai.js",
-      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/yinhentai.js",
-      "sha256": "739d117288fd804586244652cf6c9b8d6c01eb8ff3c4b38d407fd2c461063cc8",
-      "size": 17191
-    },
-    {
       "key": "fw-yinhentai-resource",
       "title": "YinHentai 播放源",
-      "author": "HYJ1817",
+      "author": "Forward Widgets",
       "version": "1.2.0",
       "upstream": "https://github.com/HYJ1817/fw-modules",
       "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/yinhentai-resource.js",
@@ -612,6 +600,18 @@
       "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/yinhentai-resource.js",
       "sha256": "5c348b3f3a545b94e16fd05aaeafde806b2ca3e973a6a768fa83f45bccc670b2",
       "size": 8893
+    },
+    {
+      "key": "fw-yinhentai",
+      "title": "YinHentai",
+      "author": "Forward Widgets",
+      "version": "1.1.0",
+      "upstream": "https://github.com/HYJ1817/fw-modules",
+      "source_url": "https://raw.githubusercontent.com/HYJ1817/fw-modules/main/widgets/yinhentai.js",
+      "path": "modules/hyj1817/yinhentai.js",
+      "raw_url": "https://raw.githubusercontent.com/EZJasonBoy/rex_module_sub/main/modules/hyj1817/yinhentai.js",
+      "sha256": "739d117288fd804586244652cf6c9b8d6c01eb8ff3c4b38d407fd2c461063cc8",
+      "size": 17191
     },
     {
       "key": "fw-zukong",
